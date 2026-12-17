@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexusFlow — Modern SaaS Landing Page Demo</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: #070913; color: #f8fafc; line-height: 1.5; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-bottom: 1px solid #1e293b; }
+  .logo { font-size: 20px; font-weight: 900; letter-spacing: -0.5px; color: #fff; }
+  .logo span { color: #f97316; }
+  .nav-cta { background: rgba(249, 115, 22, 0.15); border: 1px solid #f97316; color: #fb923c; padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; text-decoration: none; }
+  .hero { text-align: center; padding: 72px 0 56px; background: radial-gradient(circle at top, rgba(249, 115, 22, 0.18), transparent 65%); }
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; color: #fb923c; background: rgba(249, 115, 22, 0.12); border: 1px solid rgba(249, 115, 22, 0.35); padding: 5px 14px; border-radius: 99px; margin-bottom: 18px; }
+  h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 900; line-height: 1.15; max-width: 780px; margin: 0 auto 18px; }
+  h1 span { background: linear-gradient(90deg, #f97316, #facc15); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero p { font-size: 17px; color: #94a3b8; max-width: 600px; margin: 0 auto 30px; }
+  .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .btn-main { background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; border: none; padding: 14px 28px; border-radius: 10px; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 10px 25px rgba(249, 115, 22, 0.35); }
+  .btn-sec { background: #0f172a; color: #e2e8f0; border: 1px solid #334155; padding: 14px 24px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 40px 0 60px; }
+  @media (max-width: 760px) { .grid3 { grid-template-columns: 1fr; } }
+  .feat { background: #0f172a; border: 1px solid #1e293b; border-radius: 16px; padding: 24px; }
+  .feat h3 { font-size: 17px; margin: 10px 0 6px; color: #fff; }
+  .feat p { font-size: 13px; color: #94a3b8; }
+  .pricing { text-align: center; padding: 50px 0 70px; border-top: 1px solid #1e293b; }
+  .p-toggle { display: inline-flex; background: #0f172a; padding: 4px; border-radius: 10px; border: 1px solid #334155; margin: 18px 0 32px; }
+  .t-btn { border: none; background: transparent; color: #94a3b8; padding: 8px 16px; border-radius: 7px; font-weight: 700; font-size: 13px; cursor: pointer; }
+  .t-btn.active { background: #f97316; color: #fff; }
+  .p-card { background: #0f172a; border: 1px solid #334155; border-radius: 18px; padding: 28px; text-align: left; }
+  .p-card.pop { border: 2px solid #f97316; background: linear-gradient(180deg, rgba(249,115,22,0.1), #0f172a); }
+  .price { font-size: 36px; font-weight: 900; margin: 10px 0; color: #fff; }
+  .price small { font-size: 14px; color: #94a3b8; font-weight: 500; }
+  .ul { list-style: none; margin: 18px 0 24px; display: flex; flex-direction: column; gap: 9px; font-size: 13px; color: #cbd5e1; }
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; padding: 16px; }
+  .modal.show { display: flex; }
+  .mbox { background: #0f172a; border: 1px solid #f97316; border-radius: 16px; max-width: 380px; width: 100%; padding: 24px; }
+  input { width: 100%; background: #020617; border: 1px solid #334155; color: #fff; padding: 11px 12px; border-radius: 9px; margin: 12px 0; outline: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="logo">Nexus<span>Flow</span></div>
+    <button type="button" class="nav-cta" id="openBtn">Get Early Access</button>
+  </nav>
+
+  <section class="hero">
+    <span class="pill">⚡ High-Converting SaaS Landing Page</span>
+    <h1>Automate Your Workflow & <span>Scale Revenue 3X Faster</span></h1>
+    <p>Built with clean, lightweight HTML, CSS & JS. Zero page bloat, instant 99/100 Google PageSpeed score, and mobile-first conversion architecture.</p>
+    <div class="cta-row">
+      <button type="button" class="btn-main" id="heroCta">Start Free Trial →</button>
+      <a href="#pricing" class="btn-sec" style="text-decoration:none">View Pricing</a>
+    </div>
+  </section>
+
+  <section class="grid3">
+    <div class="feat"><div style="font-size:24px">🚀</div><h3>Sub-Second Load Speed</h3><p>Pure vanilla code with zero heavy frameworks. Visitors never bounce before your page finishes loading.</p></div>
+    <div class="feat"><div style="font-size:24px">📱</div><h3>100% Mobile Responsive</h3><p>Pixel-perfect layout across iPhone, Android, tablets, and ultra-wide desktop monitors.</p></div>
+    <div class="feat"><div style="font-size:24px">🎯</div><h3>Built-In Lead Capture</h3><p>Interactive pricing toggles and conversion modals ready to connect to your CRM or Telegram.</p></div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <h2 style="font-size:28px">Simple, Transparent Pricing</h2>
+    <div class="p-toggle">
+      <button type="button" class="t-btn active" id="mBtn">Monthly</button>
+      <button type="button" class="t-btn" id="yBtn">Yearly (Save 25%)</button>
+    </div>
+    <div class="grid3" style="margin-top:0">
+      <div class="p-card">
+        <div style="font-weight:700;color:#94a3b8">Starter</div>
+        <div class="price"><span class="pval" data-m="29" data-y="22">$29</span><small>/mo</small></div>
+        <ul class="ul"><li>✓ Up to 3 active projects</li><li>✓ Basic analytics dashboard</li><li>✓ Email support</li></ul>
+        <button type="button" class="btn-sec plan-btn" style="width:100%">Choose Starter</button>
+      </div>
+      <div class="p-card pop">
+        <div style="font-weight:700;color:#fb923c">Pro Growth ★</div>
+        <div class="price"><span class="pval" data-m="79" data-y="59">$79</span><small>/mo</small></div>
+        <ul class="ul"><li>✓ Unlimited projects & funnels</li><li>✓ Custom domain & webhooks</li><li>✓ Priority 24/7 live chat</li></ul>
+        <button type="button" class="btn-main plan-btn" style="width:100%">Choose Pro</button>
+      </div>
+      <div class="p-card">
+        <div style="font-weight:700;color:#94a3b8">Enterprise</div>
+        <div class="price"><span class="pval" data-m="199" data-y="149">$199</span><small>/mo</small></div>
+        <ul class="ul"><li>✓ Dedicated account manager</li><li>✓ Custom API & SLA guarantee</li><li>✓ White-label branding</li></ul>
+        <button type="button" class="btn-sec plan-btn" style="width:100%">Contact Sales</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="modal">
+  <div class="mbox">
+    <h3>Request Instant Demo</h3>
+    <p style="font-size:13px;color:#94a3b8;margin-top:4px">Enter your work email to unlock access.</p>
+    <input type="email" id="email" placeholder="founder@startup.com">
+    <div style="display:flex;gap:10px">
+      <button type="button" class="btn-sec" id="closeBtn" style="flex:1">Cancel</button>
+      <button type="button" class="btn-main" id="sendBtn" style="flex:1">Submit</button>
+    </div>
+    <div id="doneMsg" style="display:none;color:#34d399;font-size:13px;margin-top:12px;text-align:center">✓ Request received!</div>
+  </div>
+</div>
+<script src="landing.js"></script>
+</body>
+</html>
